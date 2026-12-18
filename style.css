@@ -1342,3 +1342,58 @@ footer a:hover { color: var(--pink); }
     color: white;
     opacity: 1;
 }
+
+
+/* إظهار صورة الواجهة كاملة في الهاتف */
+@media (max-width: 768px) {
+    .hero {
+        background-size: 100% 100%;
+        background-position: center;
+        background-repeat: no-repeat;
+        height: auto;
+        min-height: 750px;
+    }
+}
+
+
+/* ترتيب القائمة العلوية في الهاتف */
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: row !important;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 12px;
+        overflow-x: auto;
+    }
+
+    .logo {
+        font-size: 16px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 12px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .navbar .cart {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        flex-shrink: 0;
+    }
+
+}

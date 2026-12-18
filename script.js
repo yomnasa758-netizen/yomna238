@@ -386,33 +386,11 @@ function setupMarquee() {
     track.innerHTML = html + html;
 }
 
-
-
-/* =========================================================
-   6) العد التنازلي للعروض
-   ========================================================= */
 function setupCountdown() {
-    let end = Number(localStorage.getItem("cw-offer-end")) || 0;
-    if (end < Date.now()) {
-        end = Date.now() + 3 * 24 * 60 * 60 * 1000;     // 3 أيام
-        try { localStorage.setItem("cw-offer-end", String(end)); } catch (e) {}
-    }
-
-    function update() {
-        let diff = Math.max(0, end - Date.now());
-        const days = Math.floor(diff / 86400000); diff %= 86400000;
-        const hours = Math.floor(diff / 3600000); diff %= 3600000;
-        const mins = Math.floor(diff / 60000);
-        const secs = Math.floor((diff % 60000) / 1000);
-
-        const two = (n) => String(n).padStart(2, "0");
-        $("cd-days").textContent = two(days);
-        $("cd-hours").textContent = two(hours);
-        $("cd-mins").textContent = two(mins);
-        $("cd-secs").textContent = two(secs);
-    }
-    update();
-    setInterval(update, 1000);
+    $("cd-days").textContent = "00";
+    $("cd-hours").textContent = "00";
+    $("cd-mins").textContent = "00";
+    $("cd-secs").textContent = "00";
 }
 
 /* =========================================================
